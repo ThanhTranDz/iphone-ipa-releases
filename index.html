@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPA Auto Installer — Cài file .ipa lên iPhone từ máy tính</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #151923;
+      --border: #262c3a;
+      --text: #eef1f7;
+      --muted: #98a2b3;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px; }
+    .hero { text-align: center; padding: 36px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; background: rgba(59,130,246,0.15); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); margin-bottom: 14px; }
+    h1 { font-size: 34px; margin: 0 0 12px; }
+    .subtitle { color: var(--muted); font-size: 16.5px; max-width: 620px; margin: 0 auto 26px; }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .dl-btn:hover { background: var(--accent-hover); }
+    .os-meta { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+    .alt-links { margin-top: 16px; font-size: 13.5px; color: var(--muted); display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+    .alt-links a { color: #93c5fd; text-decoration: none; }
+    .alt-links a:hover { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 30px; }
+    .feature { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .feature h3 { margin: 0 0 8px; font-size: 16px; }
+    .feature p { margin: 0; font-size: 14px; color: var(--muted); }
+    .section { margin-top: 30px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .section h2 { margin: 0 0 14px; font-size: 20px; }
+    code { background: #0b0e14; padding: 3px 7px; border-radius: 6px; font-size: 13px; border: 1px solid var(--border); }
+    .donate { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .donate img { width: 170px; border-radius: 12px; background: #fff; padding: 6px; }
+    footer { text-align: center; margin-top: 36px; font-size: 13px; color: var(--muted); }
+    footer a { color: #93c5fd; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div id="verBadge" class="badge">Phiên bản mới nhất</div>
+      <h1>IPA Auto Installer</h1>
+      <p class="subtitle">
+        Công cụ desktop đơn giản giúp bạn cắm iPhone qua cáp USB là có thể ký và cài đặt file <code>.ipa</code> trực tiếp từ máy tính — hỗ trợ tự động vá lỗi file IPA và hướng dẫn trực quan cho người mới.
+      </p>
+      <a id="primaryDownload" class="dl-btn" href="https://github.com/ThanhTranDz/iphone-ipa/releases/latest">
+        Tải xuống miễn phí
+      </a>
+      <div id="osDetected" class="os-meta">Đang nhận diện hệ điều hành của bạn...</div>
+      <div class="alt-links">
+        <a id="winLink" href="https://github.com/ThanhTranDz/iphone-ipa/releases/latest">Tải cho Windows (.exe)</a>
+        <a id="debLink" href="https://github.com/ThanhTranDz/iphone-ipa/releases/latest">Tải cho Ubuntu / Debian (.deb)</a>
+        <a href="https://github.com/ThanhTranDz/iphone-ipa">Mã nguồn trên GitHub</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="feature">
+        <h3>Cắm cáp là nhận</h3>
+        <p>Tự động phát hiện iPhone qua USB và lấy UDID, không cần gõ lệnh hay cấu hình phức tạp.</p>
+      </div>
+      <div class="feature">
+        <h3>Tự vá lỗi đóng gói IPA</h3>
+        <p>Tự động phát hiện và sửa lỗi cờ thư mục trong file <code>.ipa</code> trước khi ký và đẩy sang iPhone.</p>
+      </div>
+      <div class="feature">
+        <h3>Auto-Update tích hợp</h3>
+        <p>Tự động kiểm tra phiên bản mới từ GitHub Releases và cập nhật trực tiếp ngay trong ứng dụng.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Hướng dẫn cài đặt nhanh</h2>
+      <p><strong>Trên Ubuntu / Debian:</strong> Tải file <code>.deb</code> về và nháy đúp để cài (hoặc chạy <code>sudo apt install ./ipa-auto-installer_*.deb</code>). Sau đó mở <strong>IPA Auto Installer</strong> từ menu ứng dụng.</p>
+      <p><strong>Trên Windows 10/11:</strong> Tải file <code>.exe</code> về và chạy trực tiếp. Lưu ý máy cần cài sẵn <strong>iTunes</strong> (bản tải từ apple.com, không phải bản Microsoft Store) hoặc <strong>Apple Devices</strong> để có driver nhận iPhone qua USB.</p>
+    </div>
+
+    <div class="section donate">
+      <img src="donate-qr.jpg" alt="QR Donate" />
+      <div>
+        <h2 style="margin-top: 0;">Ủng hộ phát triển ☕</h2>
+        <p style="color: var(--muted); margin: 0;">
+          Nếu công cụ này giúp ích cho bạn, bạn có thể quét mã QR bên cạnh để mời tác giả một ly cà phê. Mọi đóng góp đều là động lực để duy trì và cập nhật phần mềm tốt hơn!
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      Phát triển bởi <a href="https://github.com/ThanhTranDz/iphone-ipa">ThanhTranDz/iphone-ipa</a>
+    </footer>
+  </div>
+
+  <script>
+    const REPO = "ThanhTranDz/iphone-ipa-releases";
+    const FALLBACK_URL = `https://github.com/${REPO}/releases/latest`;
+
+    function detectOS() {
+      const ua = navigator.userAgent.toLowerCase();
+      if (ua.includes("win")) return "windows";
+      if (ua.includes("linux") || ua.includes("x11")) return "linux";
+      return "other";
+    }
+
+    async function initDownloads() {
+      const os = detectOS();
+      const primaryBtn = document.getElementById("primaryDownload");
+      const osMeta = document.getElementById("osDetected");
+      const winLink = document.getElementById("winLink");
+      const debLink = document.getElementById("debLink");
+      const verBadge = document.getElementById("verBadge");
+
+      let exeUrl = FALLBACK_URL;
+      let debUrl = FALLBACK_URL;
+      let tag = "";
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
+        if (res.ok) {
+          const data = await res.json();
+          tag = data.tag_name || "";
+          if (tag) verBadge.textContent = `Phiên bản mới nhất: ${tag}`;
+          for (const asset of data.assets || []) {
+            const name = (asset.name || "").toLowerCase();
+            if (name.endsWith(".exe")) exeUrl = asset.browser_download_url;
+            if (name.endsWith(".deb")) debUrl = asset.browser_download_url;
+          }
+        }
+      } catch (e) {
+        // Keep fallback release URLs
+      }
+
+      winLink.href = exeUrl;
+      debLink.href = debUrl;
+
+      if (os === "windows") {
+        primaryBtn.href = exeUrl;
+        primaryBtn.textContent = `Tải về cho Windows (.exe)${tag ? " — " + tag : ""}`;
+        osMeta.textContent = "Hệ điều hành được nhận diện: Windows (64-bit)";
+      } else if (os === "linux") {
+        primaryBtn.href = debUrl;
+        primaryBtn.textContent = `Tải về cho Ubuntu / Debian (.deb)${tag ? " — " + tag : ""}`;
+        osMeta.textContent = "Hệ điều hành được nhận diện: Linux / Ubuntu (amd64)";
+      } else {
+        primaryBtn.href = FALLBACK_URL;
+        primaryBtn.textContent = "Xem các bản tải về trên GitHub";
+        osMeta.textContent = "Chọn bản .exe (Windows) hoặc .deb (Ubuntu) ở bên dưới.";
+      }
+    }
+
+    initDownloads();
+  </script>
+</body>
+</html>
