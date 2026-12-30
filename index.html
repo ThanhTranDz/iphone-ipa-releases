@@ -4,109 +4,687 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IPA Auto Installer — Cài file .ipa lên iPhone từ máy tính</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: #151923;
-      --border: #262c3a;
-      --text: #eef1f7;
-      --muted: #98a2b3;
+      --bg: #07090f;
+      --bg-elevated: #0e131f;
+      --card: rgba(18, 24, 38, 0.78);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --accent: #3b82f6;
-      --accent-hover: #2563eb;
+      --accent-2: #06b6d4;
       --green: #22c55e;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px; }
-    .hero { text-align: center; padding: 36px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; }
-    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; background: rgba(59,130,246,0.15); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); margin-bottom: 14px; }
-    h1 { font-size: 34px; margin: 0 0 12px; }
-    .subtitle { color: var(--muted); font-size: 16.5px; max-width: 620px; margin: 0 auto 26px; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(800px 420px at 50% -60px, rgba(59, 130, 246, 0.22), transparent 70%),
+        radial-gradient(600px 380px at 85% 25%, rgba(6, 182, 212, 0.10), transparent 70%);
+    }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 9, 15, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd !important;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: rgba(59, 130, 246, 0.25); }
+
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 40px;
+      text-align: center;
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      margin-bottom: 22px;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 auto 18px;
+      max-width: 780px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 30%, #93c5fd 75%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
     .dl-btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 14px 28px;
-      border-radius: 10px;
-      background: var(--accent);
+      padding: 15px 30px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
       color: #fff;
       font-size: 16px;
       font-weight: 700;
       text-decoration: none;
-      transition: background 0.15s;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.15s, box-shadow 0.15s;
     }
-    .dl-btn:hover { background: var(--accent-hover); }
-    .os-meta { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
-    .alt-links { margin-top: 16px; font-size: 13.5px; color: var(--muted); display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
-    .alt-links a { color: #93c5fd; text-decoration: none; }
-    .alt-links a:hover { text-decoration: underline; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 30px; }
-    .feature { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
-    .feature h3 { margin: 0 0 8px; font-size: 16px; }
-    .feature p { margin: 0; font-size: 14px; color: var(--muted); }
-    .section { margin-top: 30px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    .section h2 { margin: 0 0 14px; font-size: 20px; }
-    code { background: #0b0e14; padding: 3px 7px; border-radius: 6px; font-size: 13px; border: 1px solid var(--border); }
-    .donate { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-    .donate img { width: 170px; border-radius: 12px; background: #fff; padding: 6px; }
-    footer { text-align: center; margin-top: 36px; font-size: 13px; color: var(--muted); }
+    .dl-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .os-meta { font-size: 13.5px; color: var(--muted); }
+    .alt-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .alt-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .alt-pill:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* App Window Mockup */
+    .mockup-wrap {
+      margin: 48px auto 0;
+      max-width: 780px;
+      border-radius: 16px;
+      padding: 1px;
+      background: linear-gradient(180deg, rgba(148, 163, 184, 0.28), rgba(148, 163, 184, 0.05));
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    }
+    .mockup {
+      background: #0c0f17;
+      border-radius: 15px;
+      overflow: hidden;
+      text-align: left;
+    }
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #121622;
+      border-bottom: 1px solid var(--border);
+    }
+    .traffic { display: flex; gap: 7px; }
+    .traffic span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .t-red { background: #ef4444; }
+    .t-amber { background: #f59e0b; }
+    .t-green { background: #22c55e; }
+    .mockup-title { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .mockup-status {
+      font-size: 12px;
+      font-weight: 600;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .mockup-body { padding: 20px; display: grid; gap: 12px; }
+    .mock-field {
+      background: #07090f;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mock-log {
+      background: #06080d;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #cbd5e1;
+    }
+    .ok { color: #4ade80; }
+
+    /* Sections */
+    .section { padding: 64px 0 0; }
+    .section-head { text-align: center; margin-bottom: 34px; }
+    .section-head h2 {
+      font-size: clamp(24px, 3.2vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    .section-head p { color: var(--muted); margin: 0; font-size: 15.5px; }
+
+    /* Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      color: #60a5fa;
+      margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 650; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Guide Cards */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .guide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .guide-card h3 {
+      margin: 0 0 14px;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .guide-card ol, .guide-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tabs {
+      display: inline-flex;
+      background: #0c1018;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; gap: 16px; }
+    .tool-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .tool-item {
+      background: #0c1018;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+    .tool-item strong { display: block; margin-bottom: 4px; color: var(--text); }
+    .tool-item a { color: #60a5fa; text-decoration: none; font-weight: 600; }
+    .tool-item a:hover { text-decoration: underline; }
+    .tool-item span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+    .manual-steps {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .manual-steps h3 { margin: 0 0 12px; font-size: 16.5px; }
+    .manual-steps ol {
+      margin: 0;
+      padding-left: 20px;
+      color: #cbd5e1;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .manual-steps a { color: #60a5fa; text-decoration: none; }
+    .manual-steps a:hover { text-decoration: underline; }
+    code {
+      background: #07090f;
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #93c5fd;
+    }
+
+    /* Donate */
+    .donate-card {
+      background: linear-gradient(135deg, rgba(24, 30, 48, 0.9), rgba(15, 20, 34, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .qr-frame {
+      background: #fff;
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+    }
+    .qr-frame img { width: 170px; height: auto; display: block; border-radius: 8px; }
+    .donate-text { flex: 1; min-width: 240px; }
+    .donate-text h2 { margin: 0 0 10px; font-size: 22px; }
+    .donate-text p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    footer {
+      text-align: center;
+      padding: 48px 0 36px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
     footer a { color: #93c5fd; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 44px; }
+      .donate-card { justify-content: center; text-align: center; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hero">
-      <div id="verBadge" class="badge">Phiên bản mới nhất</div>
-      <h1>IPA Auto Installer</h1>
-      <p class="subtitle">
-        Công cụ desktop đơn giản giúp bạn cắm iPhone qua cáp USB là có thể ký và cài đặt file <code>.ipa</code> trực tiếp từ máy tính — hỗ trợ tự động vá lỗi file IPA và hướng dẫn trực quan cho người mới.
-      </p>
-      <a id="primaryDownload" class="dl-btn" href="https://github.com/ThanhTranDz/iphone-ipa/releases/latest">
-        Tải xuống miễn phí
+  <div class="ambient"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+            <path d="M12 18h.01"></path>
+          </svg>
+        </span>
+        IPA Auto Installer
       </a>
-      <div id="osDetected" class="os-meta">Đang nhận diện hệ điều hành của bạn...</div>
-      <div class="alt-links">
-        <a id="winLink" href="https://github.com/ThanhTranDz/iphone-ipa/releases/latest">Tải cho Windows (.exe)</a>
-        <a id="debLink" href="https://github.com/ThanhTranDz/iphone-ipa/releases/latest">Tải cho Ubuntu / Debian (.deb)</a>
-        <a href="https://github.com/ThanhTranDz/iphone-ipa">Mã nguồn trên GitHub</a>
+      <div class="nav-links">
+        <a href="#features">Tính năng</a>
+        <a href="#guide">Hướng dẫn</a>
+        <a href="#manual-guide">Tự cài thủ công</a>
+        <a href="#donate">Ủng hộ</a>
+        <a href="#download" class="nav-cta">Tải xuống</a>
       </div>
     </div>
+  </nav>
 
-    <div class="grid">
-      <div class="feature">
-        <h3>Cắm cáp là nhận</h3>
-        <p>Tự động phát hiện iPhone qua USB và lấy UDID, không cần gõ lệnh hay cấu hình phức tạp.</p>
+  <main class="wrap">
+    <section id="download" class="hero">
+      <div class="pill-badge">
+        <span class="pill-dot"></span>
+        <span id="verBadge">Phiên bản mới nhất</span>
       </div>
-      <div class="feature">
-        <h3>Tự vá lỗi đóng gói IPA</h3>
-        <p>Tự động phát hiện và sửa lỗi cờ thư mục trong file <code>.ipa</code> trước khi ký và đẩy sang iPhone.</p>
-      </div>
-      <div class="feature">
-        <h3>Auto-Update tích hợp</h3>
-        <p>Tự động kiểm tra phiên bản mới từ GitHub Releases và cập nhật trực tiếp ngay trong ứng dụng.</p>
-      </div>
-    </div>
+      <h1>
+        <span class="gradient-text">Cài file .ipa lên iPhone</span><br />
+        chỉ với một lần cắm cáp.
+      </h1>
+      <p class="subtitle">
+        Công cụ desktop nhẹ gọn cho Ubuntu và Windows. Tự động nhận diện iPhone qua USB, tự vá lỗi đóng gói IPA, hỗ trợ Apple ID phụ và cập nhật tự động.
+      </p>
 
-    <div class="section">
-      <h2>Hướng dẫn cài đặt nhanh</h2>
-      <p><strong>Trên Ubuntu / Debian:</strong> Tải file <code>.deb</code> về và nháy đúp để cài (hoặc chạy <code>sudo apt install ./ipa-auto-installer_*.deb</code>). Sau đó mở <strong>IPA Auto Installer</strong> từ menu ứng dụng.</p>
-      <p><strong>Trên Windows 10/11:</strong> Tải file <code>.exe</code> về và chạy trực tiếp. Lưu ý máy cần cài sẵn <strong>iTunes</strong> (bản tải từ apple.com, không phải bản Microsoft Store) hoặc <strong>Apple Devices</strong> để có driver nhận iPhone qua USB.</p>
-    </div>
-
-    <div class="section donate">
-      <img src="donate-qr.jpg" alt="QR Donate" />
-      <div>
-        <h2 style="margin-top: 0;">Ủng hộ phát triển ☕</h2>
-        <p style="color: var(--muted); margin: 0;">
-          Nếu công cụ này giúp ích cho bạn, bạn có thể quét mã QR bên cạnh để mời tác giả một ly cà phê. Mọi đóng góp đều là động lực để duy trì và cập nhật phần mềm tốt hơn!
-        </p>
+      <div class="cta-group">
+        <a id="primaryDownload" class="dl-btn" href="https://github.com/ThanhTranDz/iphone-ipa-releases/releases/latest">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="primaryText">Tải xuống miễn phí</span>
+        </a>
+        <div id="osDetected" class="os-meta">Đang nhận diện hệ điều hành của bạn...</div>
+        <div class="alt-links">
+          <a id="winLink" class="alt-pill" href="https://github.com/ThanhTranDz/iphone-ipa-releases/releases/latest">Windows (.exe)</a>
+          <a id="debLink" class="alt-pill" href="https://github.com/ThanhTranDz/iphone-ipa-releases/releases/latest">Ubuntu / Debian (.deb)</a>
+          <a class="alt-pill" href="https://github.com/ThanhTranDz/iphone-ipa-releases/releases">Tất cả phiên bản</a>
+        </div>
       </div>
-    </div>
 
-    <footer>
-      Phát triển bởi <a href="https://github.com/ThanhTranDz/iphone-ipa">ThanhTranDz/iphone-ipa</a>
-    </footer>
-  </div>
+      <div class="mockup-wrap">
+        <div class="mockup">
+          <div class="mockup-bar">
+            <div class="traffic">
+              <span class="t-red"></span>
+              <span class="t-amber"></span>
+              <span class="t-green"></span>
+            </div>
+            <div class="mockup-title">IPA Auto Installer</div>
+            <div class="mockup-status">● Đã kết nối iPhone</div>
+          </div>
+          <div class="mockup-body">
+            <div class="mock-field">
+              <span>~/Downloads/my_app.ipa</span>
+              <span style="color: #60a5fa; font-weight: 600;">Đã kiểm tra IPA</span>
+            </div>
+            <div class="mock-log">
+              <div>[1/3] Kiểm tra cấu trúc IPA: my_app.ipa → Hợp lệ</div>
+              <div>[2/3] Kết nối tới iPhone qua USB (UDID: 00008110-001...)</div>
+              <div>[3/3] Đang ký chứng chỉ &amp; đẩy ứng dụng lên thiết bị...</div>
+              <div class="ok">✔ Cài đặt hoàn tất! Mở app trên iPhone và trải nghiệm.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-head">
+        <h2>Thiết kế để ai cũng dùng được</h2>
+        <p>Tự động hóa những bước phức tạp nhất khi sideload trên máy tính.</p>
+      </div>
+      <div class="bento">
+        <div class="card">
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v10"></path><path d="M18 8l-6 6-6-6"></path><path d="M5 20h14"></path>
+            </svg>
+          </div>
+          <h3>Cắm cáp là nhận</h3>
+          <p>Tự động phát hiện iPhone qua USB và lấy UDID ngay lập tức, không cần gõ dòng lệnh.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+          </div>
+          <h3>Tự vá lỗi đóng gói IPA</h3>
+          <p>Tự động phát hiện và sửa lỗi cờ thư mục <code>Payload/*.app</code> hay gặp ở file IPA nặng.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h3>An toàn với Apple ID phụ</h3>
+          <p>Hỗ trợ nhập mã 2FA trực tiếp trên app, không cần đăng xuất iCloud chính trên iPhone.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </div>
+          <h3>Auto-Update tích hợp</h3>
+          <p>Tự kiểm tra phiên bản mới từ GitHub Releases và cập nhật 1 chạm ngay trong ứng dụng.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" class="section">
+      <div class="section-head">
+        <h2>Bắt đầu trong 2 phút</h2>
+        <p>Chọn đúng bộ cài cho máy tính của bạn và làm theo hướng dẫn trực quan có sẵn trong app.</p>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>Ubuntu / Debian (.deb)</h3>
+          <ol>
+            <li>Tải file <code>.deb</code> ở nút phía trên.</li>
+            <li>Nháy đúp file để cài hoặc chạy lệnh:<br /><code>sudo apt install ./ipa-auto-installer_*.deb</code></li>
+            <li>Mở <strong>IPA Auto Installer</strong> từ menu ứng dụng, cắm iPhone và bấm Cài đặt.</li>
+          </ol>
+        </div>
+        <div class="guide-card">
+          <h3>Windows 10 / 11 (.exe)</h3>
+          <ol>
+            <li>Cài sẵn <strong>iTunes</strong> (bản tải từ apple.com) hoặc <strong>Apple Devices</strong> để có driver USB nhận iPhone.</li>
+            <li>Tải file <code>.exe</code> ở trên và mở trực tiếp (không cần cài đặt).</li>
+            <li>Cắm iPhone, chọn file <code>.ipa</code> và nhập Apple ID phụ để cài.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="manual-guide" class="section">
+      <div class="section-head">
+        <h2>Ngại tải app? Tự cài thủ công từ công cụ gốc</h2>
+        <p>Nếu bạn muốn tự thao tác bằng các phần mềm mã nguồn mở chính thống mà không dùng bộ cài gộp sẵn, hãy làm theo hướng dẫn bên dưới.</p>
+      </div>
+
+      <div style="text-align: center;">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="linux">Ubuntu / Linux</button>
+          <button type="button" class="tab-btn" data-tab="windows">Windows 10 / 11</button>
+        </div>
+      </div>
+
+      <!-- Tab Ubuntu / Linux -->
+      <div id="tab-linux" class="tab-panel active">
+        <div class="tool-list">
+          <div class="tool-item">
+            <strong>1. usbmuxd (Giao tiếp USB)</strong>
+            <code>sudo apt install usbmuxd</code>
+            <span>Gói hệ thống Ubuntu giúp máy tính nhận diện iPhone qua cáp.</span>
+          </div>
+          <div class="tool-item">
+            <strong>2. iloader (Mã nguồn mở)</strong>
+            <a href="https://github.com/nab138/iloader/releases" target="_blank" rel="noopener">Tải tại GitHub Releases →</a>
+            <span>Chọn file <code>.deb</code> hoặc <code>.AppImage</code> để ký &amp; cài IPA.</span>
+          </div>
+          <div class="tool-item">
+            <strong>3. Apple ID phụ</strong>
+            <a href="https://account.apple.com" target="_blank" rel="noopener">Tạo tài khoản miễn phí →</a>
+            <span>Nên bật 2FA, dùng riêng để ký app mà không đụng iCloud chính.</span>
+          </div>
+        </div>
+
+        <div class="manual-steps">
+          <h3>Các bước tự cài trên Ubuntu / Linux</h3>
+          <ol>
+            <li><strong>Cài gói kết nối USB:</strong> Mở Terminal và chạy <code>sudo apt update &amp;&amp; sudo apt install usbmuxd</code>.</li>
+            <li><strong>Tải &amp; mở iloader:</strong> Tải file <code>iloader-linux-amd64.AppImage</code> từ GitHub ở trên, cấp quyền chạy (<code>chmod +x iloader-*.AppImage</code>) rồi mở lên.</li>
+            <li><strong>Kết nối iPhone:</strong> Cắm cáp USB, mở khóa màn hình iPhone và bấm <strong>Tin cậy (Trust)</strong> máy tính này.</li>
+            <li><strong>Cài đặt IPA:</strong> Trong giao diện <code>iloader</code>, đăng nhập <strong>Apple ID phụ</strong> (nhập mã 2FA nếu được hỏi), chọn iPhone của bạn → bấm nút <strong>Import IPA</strong> ở góc phải và chọn file <code>.ipa</code> cần cài.</li>
+            <li><strong>Thiết lập trên iPhone (chỉ làm lần đầu):</strong>
+              Vào <strong>Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ nhà phát triển</strong> bật ON (khởi động lại máy nếu được yêu cầu). Sau đó vào <strong>Cài đặt → Cài đặt chung → Quản lý VPN &amp; Thiết bị</strong> → chọn email Apple ID phụ → bấm <strong>Tin cậy (Trust)</strong>.
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Tab Windows -->
+      <div id="tab-windows" class="tab-panel">
+        <div class="tool-list">
+          <div class="tool-item">
+            <strong>1. iTunes (Driver USB Apple)</strong>
+            <a href="https://www.apple.com/itunes/download/win64" target="_blank" rel="noopener">Tải bản EXE từ Apple →</a>
+            <span>Bắt buộc dùng bản tải từ web Apple (không dùng bản Microsoft Store).</span>
+          </div>
+          <div class="tool-item">
+            <strong>2. Sideloadly hoặc iloader</strong>
+            <a href="https://sideloadly.io" target="_blank" rel="noopener">Sideloadly</a> • <a href="https://github.com/nab138/iloader/releases" target="_blank" rel="noopener">iloader</a>
+            <span>Chọn 1 trong 2 công cụ phổ biến để ký và đẩy file <code>.ipa</code> lên iPhone.</span>
+          </div>
+          <div class="tool-item">
+            <strong>3. Apple ID phụ</strong>
+            <a href="https://account.apple.com" target="_blank" rel="noopener">Tạo tài khoản miễn phí →</a>
+            <span>Có bật xác thực 2 bước (2FA), không cần đăng xuất iCloud trên máy.</span>
+          </div>
+        </div>
+
+        <div class="manual-steps">
+          <h3>Các bước tự cài trên Windows 10 / 11</h3>
+          <ol>
+            <li><strong>Cài driver Apple:</strong> Cài đặt <strong>iTunes</strong> (hoặc Apple Devices + iCloud bản web Apple) rồi khởi động lại máy tính nếu được yêu cầu.</li>
+            <li><strong>Kết nối iPhone:</strong> Cắm cáp USB vào máy tính, mở khóa iPhone và bấm <strong>Tin cậy (Trust)</strong>.</li>
+            <li><strong>Ký &amp; cài IPA:</strong> Mở <strong>Sideloadly</strong> (hoặc <strong>iloader</strong>), kéo thả file <code>.ipa</code> vào, nhập <strong>Apple ID phụ</strong> + mật khẩu + mã 2FA rồi bấm <strong>Start / Import IPA</strong>.</li>
+            <li><strong>Cấp quyền trên iPhone (chỉ làm lần đầu):</strong> Bật <strong>Chế độ nhà phát triển</strong> trong <em>Quyền riêng tư &amp; Bảo mật</em> và bấm <strong>Tin cậy</strong> chứng chỉ trong <em>Cài đặt chung → Quản lý VPN &amp; Thiết bị</em>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate" class="section">
+      <div class="donate-card">
+        <div class="qr-frame">
+          <img src="donate-qr.jpg" alt="QR Donate" />
+        </div>
+        <div class="donate-text">
+          <h2>Mời tác giả một ly cà phê ☕</h2>
+          <p>
+            Công cụ này hoàn toàn miễn phí. Nếu nó giúp bạn tiết kiệm thời gian cài đặt ứng dụng lên iPhone, bạn có thể quét mã QR bên cạnh để ủng hộ mình duy trì và phát triển thêm nhiều tính năng mới nhé. Cảm ơn bạn rất nhiều!
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    IPA Auto Installer • Phát hành tại <a href="https://github.com/ThanhTranDz/iphone-ipa-releases">ThanhTranDz/iphone-ipa-releases</a>
+  </footer>
 
   <script>
     const REPO = "ThanhTranDz/iphone-ipa-releases";
@@ -122,6 +700,7 @@
     async function initDownloads() {
       const os = detectOS();
       const primaryBtn = document.getElementById("primaryDownload");
+      const primaryText = document.getElementById("primaryText");
       const osMeta = document.getElementById("osDetected");
       const winLink = document.getElementById("winLink");
       const debLink = document.getElementById("debLink");
@@ -136,7 +715,7 @@
         if (res.ok) {
           const data = await res.json();
           tag = data.tag_name || "";
-          if (tag) verBadge.textContent = `Phiên bản mới nhất: ${tag}`;
+          if (tag) verBadge.textContent = `Phiên bản mới nhất • ${tag}`;
           for (const asset of data.assets || []) {
             const name = (asset.name || "").toLowerCase();
             if (name.endsWith(".exe")) exeUrl = asset.browser_download_url;
@@ -144,7 +723,7 @@
           }
         }
       } catch (e) {
-        // Keep fallback release URLs
+        // Keep fallback URLs
       }
 
       winLink.href = exeUrl;
@@ -152,18 +731,27 @@
 
       if (os === "windows") {
         primaryBtn.href = exeUrl;
-        primaryBtn.textContent = `Tải về cho Windows (.exe)${tag ? " — " + tag : ""}`;
-        osMeta.textContent = "Hệ điều hành được nhận diện: Windows (64-bit)";
+        primaryText.textContent = `Tải về cho Windows (.exe)${tag ? " — " + tag : ""}`;
+        osMeta.textContent = "Nhận diện tự động: Windows 64-bit";
       } else if (os === "linux") {
         primaryBtn.href = debUrl;
-        primaryBtn.textContent = `Tải về cho Ubuntu / Debian (.deb)${tag ? " — " + tag : ""}`;
-        osMeta.textContent = "Hệ điều hành được nhận diện: Linux / Ubuntu (amd64)";
+        primaryText.textContent = `Tải về cho Ubuntu / Debian (.deb)${tag ? " — " + tag : ""}`;
+        osMeta.textContent = "Nhận diện tự động: Linux / Ubuntu (amd64)";
       } else {
         primaryBtn.href = FALLBACK_URL;
-        primaryBtn.textContent = "Xem các bản tải về trên GitHub";
+        primaryText.textContent = "Xem các bản tải về";
         osMeta.textContent = "Chọn bản .exe (Windows) hoặc .deb (Ubuntu) ở bên dưới.";
       }
     }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
 
     initDownloads();
   </script>
