@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPA Auto Installer — Cài file .ipa lên iPhone từ máy tính</title>
+  <title>IPA &amp; APK Game Hub — Cài Game iOS (.ipa) &amp; Chơi Android (.apk) trên PC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #07090f;
-      --bg-elevated: #0e131f;
       --card: rgba(18, 24, 38, 0.78);
       --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.24);
+      --border-strong: rgba(148, 163, 184, 0.25);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #3b82f6;
       --accent-2: #06b6d4;
       --green: #22c55e;
+      --amber: #f59e0b;
+      --purple: #a855f7;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -36,8 +37,9 @@
       pointer-events: none;
       z-index: -1;
       background:
-        radial-gradient(800px 420px at 50% -60px, rgba(59, 130, 246, 0.22), transparent 70%),
-        radial-gradient(600px 380px at 85% 25%, rgba(6, 182, 212, 0.10), transparent 70%);
+        radial-gradient(850px 440px at 50% -60px, rgba(59, 130, 246, 0.22), transparent 70%),
+        radial-gradient(620px 380px at 88% 22%, rgba(168, 85, 247, 0.11), transparent 70%),
+        radial-gradient(560px 360px at 12% 65%, rgba(6, 182, 212, 0.08), transparent 70%);
     }
 
     /* Navbar */
@@ -47,11 +49,11 @@
       z-index: 40;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(7, 9, 15, 0.72);
+      background: rgba(7, 9, 15, 0.75);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 14px 24px;
       display: flex;
@@ -77,15 +79,11 @@
       place-items: center;
       box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       transition: color 0.15s;
     }
@@ -100,13 +98,10 @@
     }
     .nav-cta:hover { background: rgba(59, 130, 246, 0.25); }
 
-    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
     /* Hero */
-    .hero {
-      padding: 72px 0 40px;
-      text-align: center;
-    }
+    .hero { padding: 68px 0 36px; text-align: center; }
     .pill-badge {
       display: inline-flex;
       align-items: center;
@@ -133,25 +128,36 @@
       letter-spacing: -0.03em;
       line-height: 1.15;
       margin: 0 auto 18px;
-      max-width: 780px;
+      max-width: 820px;
     }
     .gradient-text {
-      background: linear-gradient(135deg, #ffffff 30%, #93c5fd 75%, #22d3ee 100%);
+      background: linear-gradient(135deg, #ffffff 25%, #93c5fd 68%, #22d3ee 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .subtitle {
       color: var(--muted);
       font-size: 17px;
-      max-width: 620px;
-      margin: 0 auto 32px;
+      max-width: 670px;
+      margin: 0 auto 30px;
     }
-    .cta-group {
+    .platform-chips {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
     }
+    .chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .cta-group { display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .dl-btn {
       display: inline-flex;
       align-items: center;
@@ -171,13 +177,7 @@
       box-shadow: 0 14px 36px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
     .os-meta { font-size: 13.5px; color: var(--muted); }
-    .alt-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 4px;
-    }
+    .alt-links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
     .alt-pill {
       padding: 6px 14px;
       border-radius: 8px;
@@ -197,19 +197,14 @@
 
     /* App Window Mockup */
     .mockup-wrap {
-      margin: 48px auto 0;
-      max-width: 780px;
+      margin: 46px auto 0;
+      max-width: 820px;
       border-radius: 16px;
       padding: 1px;
       background: linear-gradient(180deg, rgba(148, 163, 184, 0.28), rgba(148, 163, 184, 0.05));
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
     }
-    .mockup {
-      background: #0c0f17;
-      border-radius: 15px;
-      overflow: hidden;
-      text-align: left;
-    }
+    .mockup { background: #0c0f17; border-radius: 15px; overflow: hidden; text-align: left; }
     .mockup-bar {
       display: flex;
       align-items: center;
@@ -217,13 +212,28 @@
       padding: 12px 16px;
       background: #121622;
       border-bottom: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .traffic { display: flex; gap: 7px; }
     .traffic span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
     .t-red { background: #ef4444; }
     .t-amber { background: #f59e0b; }
     .t-green { background: #22c55e; }
-    .mockup-title { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .mockup-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .m-tab {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .m-tab.active {
+      color: #fff;
+      background: rgba(59, 130, 246, 0.25);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
     .mockup-status {
       font-size: 12px;
       font-weight: 600;
@@ -258,7 +268,7 @@
     .ok { color: #4ade80; }
 
     /* Sections */
-    .section { padding: 64px 0 0; }
+    .section { padding: 68px 0 0; }
     .section-head { text-align: center; margin-bottom: 34px; }
     .section-head h2 {
       font-size: clamp(24px, 3.2vw, 32px);
@@ -266,12 +276,34 @@
       letter-spacing: -0.02em;
       margin: 0 0 10px;
     }
-    .section-head p { color: var(--muted); margin: 0; font-size: 15.5px; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 15.5px; max-width: 650px; margin-inline: auto; }
+
+    /* Status Badges */
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .tag-ready {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+    .tag-soon {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
 
     /* Bento Grid */
     .bento {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
       gap: 16px;
     }
     .card {
@@ -281,10 +313,7 @@
       padding: 22px;
       transition: border-color 0.2s, transform 0.2s;
     }
-    .card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
+    .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
     .icon-box {
       width: 40px;
       height: 40px;
@@ -296,8 +325,70 @@
       color: #60a5fa;
       margin-bottom: 14px;
     }
+    .icon-box.purple {
+      background: rgba(168, 85, 247, 0.14);
+      border-color: rgba(168, 85, 247, 0.3);
+      color: #c084fc;
+    }
+    .icon-box.cyan {
+      background: rgba(6, 182, 212, 0.14);
+      border-color: rgba(6, 182, 212, 0.3);
+      color: #22d3ee;
+    }
     .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 650; }
     .card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Roadmap Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .pillar {
+      background: linear-gradient(180deg, rgba(20, 26, 42, 0.9), rgba(14, 18, 30, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .pillar h3 { margin: 0 0 10px; font-size: 18px; }
+    .pillar p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+    .pillar ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Game Preview Grid */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .game-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .game-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .game-genre {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+    }
+    .game-fmt { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .game-card h4 { margin: 2px 0 0; font-size: 15px; }
+    .game-card p { margin: 0; font-size: 13px; color: var(--muted); }
 
     /* Guide Cards */
     .guide-grid {
@@ -311,14 +402,8 @@
       border-radius: 16px;
       padding: 24px;
     }
-    .guide-card h3 {
-      margin: 0 0 14px;
-      font-size: 17px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .guide-card ol, .guide-card ul {
+    .guide-card h3 { margin: 0 0 14px; font-size: 17px; }
+    .guide-card ol {
       margin: 0;
       padding-left: 18px;
       color: #cbd5e1;
@@ -327,6 +412,16 @@
       flex-direction: column;
       gap: 8px;
     }
+    code {
+      background: #07090f;
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #93c5fd;
+    }
+
+    /* Tabs */
     .tabs {
       display: inline-flex;
       background: #0c1018;
@@ -348,10 +443,7 @@
       font-family: inherit;
       transition: all 0.15s;
     }
-    .tab-btn.active {
-      background: rgba(59, 130, 246, 0.18);
-      color: #93c5fd;
-    }
+    .tab-btn.active { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
     .tab-panel { display: none; }
     .tab-panel.active { display: grid; gap: 16px; }
     .tool-list {
@@ -388,14 +480,6 @@
     }
     .manual-steps a { color: #60a5fa; text-decoration: none; }
     .manual-steps a:hover { text-decoration: underline; }
-    code {
-      background: #07090f;
-      border: 1px solid var(--border);
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      color: #93c5fd;
-    }
 
     /* Donate */
     .donate-card {
@@ -429,7 +513,7 @@
     footer a { color: #93c5fd; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .nav-links { display: none; }
       .hero { padding-top: 44px; }
       .donate-card { justify-content: center; text-align: center; }
@@ -448,11 +532,12 @@
             <path d="M12 18h.01"></path>
           </svg>
         </span>
-        IPA Auto Installer
+        IPA &amp; APK Game Hub
       </a>
       <div class="nav-links">
         <a href="#features">Tính năng</a>
-        <a href="#guide">Hướng dẫn</a>
+        <a href="#roadmap">Lộ trình mở rộng</a>
+        <a href="#games">Kho Game</a>
         <a href="#manual-guide">Tự cài thủ công</a>
         <a href="#donate">Ủng hộ</a>
         <a href="#download" class="nav-cta">Tải xuống</a>
@@ -467,12 +552,19 @@
         <span id="verBadge">Phiên bản mới nhất</span>
       </div>
       <h1>
-        <span class="gradient-text">Cài file .ipa lên iPhone</span><br />
-        chỉ với một lần cắm cáp.
+        <span class="gradient-text">Cài Game iOS (.ipa) &amp; Chơi APK</span><br />
+        gọn nhẹ ngay từ máy tính.
       </h1>
       <p class="subtitle">
-        Công cụ desktop nhẹ gọn cho Ubuntu và Windows. Tự động nhận diện iPhone qua USB, tự vá lỗi đóng gói IPA, hỗ trợ Apple ID phụ và cập nhật tự động.
+        Bắt đầu với công cụ cài file <code>.ipa</code> lên iPhone cực dễ cho người mới — và đang mở rộng thành bộ công cụ trọn gói: <strong>Kho game iOS chọn lọc</strong>, cài <strong>APK lên Android</strong> và <strong>chạy APK mượt mà trên PC Ubuntu &amp; Windows</strong>.
       </p>
+
+      <div class="platform-chips">
+        <span class="chip">✓ iPhone / iPad (.ipa)</span>
+        <span class="chip">✓ Ubuntu / Debian (.deb)</span>
+        <span class="chip">✓ Windows 10/11 (.exe)</span>
+        <span class="chip">★ Sắp có: Kho Game &amp; Android APK</span>
+      </div>
 
       <div class="cta-group">
         <a id="primaryDownload" class="dl-btn" href="https://github.com/ThanhTranDz/iphone-ipa-releases/releases/latest">
@@ -499,19 +591,24 @@
               <span class="t-amber"></span>
               <span class="t-green"></span>
             </div>
-            <div class="mockup-title">IPA Auto Installer</div>
-            <div class="mockup-status">● Đã kết nối iPhone</div>
+            <div class="mockup-tabs">
+              <span class="m-tab active">Cài iOS (.ipa)</span>
+              <span class="m-tab">Kho Game (Sắp ra mắt)</span>
+              <span class="m-tab">Android (.apk)</span>
+              <span class="m-tab">Chơi APK trên PC</span>
+            </div>
+            <div class="mockup-status">● Đã kết nối USB</div>
           </div>
           <div class="mockup-body">
             <div class="mock-field">
-              <span>~/Downloads/my_app.ipa</span>
-              <span style="color: #60a5fa; font-weight: 600;">Đã kiểm tra IPA</span>
+              <span>~/Downloads/game_ios.ipa (3.8 GB)</span>
+              <span style="color: #60a5fa; font-weight: 600;">Đã kiểm tra &amp; vá lỗi IPA</span>
             </div>
             <div class="mock-log">
-              <div>[1/3] Kiểm tra cấu trúc IPA: my_app.ipa → Hợp lệ</div>
+              <div>[1/3] Kiểm tra cấu trúc IPA: game_ios.ipa → Tự động sửa cờ thư mục hoàn tất</div>
               <div>[2/3] Kết nối tới iPhone qua USB (UDID: 00008110-001...)</div>
-              <div>[3/3] Đang ký chứng chỉ &amp; đẩy ứng dụng lên thiết bị...</div>
-              <div class="ok">✔ Cài đặt hoàn tất! Mở app trên iPhone và trải nghiệm.</div>
+              <div>[3/3] Đang ký chứng chỉ bằng Apple ID phụ &amp; cài đặt lên iPhone...</div>
+              <div class="ok">✔ Cài đặt hoàn tất! Mở game trên iPhone và trải nghiệm.</div>
             </div>
           </div>
         </div>
@@ -520,29 +617,32 @@
 
     <section id="features" class="section">
       <div class="section-head">
-        <h2>Thiết kế để ai cũng dùng được</h2>
-        <p>Tự động hóa những bước phức tạp nhất khi sideload trên máy tính.</p>
+        <h2>Tính năng đã sẵn sàng ngay hôm nay</h2>
+        <p>Tải bản hiện tại để cài bất kỳ file <code>.ipa</code> nào lên iPhone trên Ubuntu và Windows.</p>
       </div>
       <div class="bento">
         <div class="card">
+          <span class="status-tag tag-ready">● Đã có</span>
           <div class="icon-box">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2v10"></path><path d="M18 8l-6 6-6-6"></path><path d="M5 20h14"></path>
             </svg>
           </div>
-          <h3>Cắm cáp là nhận</h3>
-          <p>Tự động phát hiện iPhone qua USB và lấy UDID ngay lập tức, không cần gõ dòng lệnh.</p>
+          <h3>Cắm cáp là nhận iPhone</h3>
+          <p>Tự động phát hiện iPhone qua USB và lấy UDID ngay lập tức, không cần gõ lệnh.</p>
         </div>
         <div class="card">
+          <span class="status-tag tag-ready">● Đã có</span>
           <div class="icon-box">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
             </svg>
           </div>
           <h3>Tự vá lỗi đóng gói IPA</h3>
-          <p>Tự động phát hiện và sửa lỗi cờ thư mục <code>Payload/*.app</code> hay gặp ở file IPA nặng.</p>
+          <p>Tự sửa lỗi cờ thư mục <code>Payload/*.app</code> thường gặp ở các file IPA game dung lượng lớn.</p>
         </div>
         <div class="card">
+          <span class="status-tag tag-ready">● Đã có</span>
           <div class="icon-box">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -552,6 +652,7 @@
           <p>Hỗ trợ nhập mã 2FA trực tiếp trên app, không cần đăng xuất iCloud chính trên iPhone.</p>
         </div>
         <div class="card">
+          <span class="status-tag tag-ready">● Đã có</span>
           <div class="icon-box">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
@@ -563,10 +664,92 @@
       </div>
     </section>
 
+    <section id="roadmap" class="section">
+      <div class="section-head">
+        <h2>Lộ trình mở rộng sắp tới</h2>
+        <p>Biến công cụ thành một Hub cài đặt &amp; chơi game đa nền tảng cho cả iOS và Android trên PC.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="status-tag tag-soon">◔ Đang phát triển</span>
+          <h3>1. Kho Game iOS (.ipa) tích hợp</h3>
+          <p>Không cần tự đi tìm link file IPA trôi nổi trên mạng nữa.</p>
+          <ul>
+            <li>Danh sách các tựa game hay cho iOS (Offline, Nhập vai, Việt hóa, Giả lập Retro...).</li>
+            <li>Phân loại theo thể loại, dung lượng và phiên bản iOS hỗ trợ.</li>
+            <li>Bấm <strong>Tải &amp; Cài 1-Click</strong> trực tiếp từ app sang iPhone.</li>
+          </ul>
+        </div>
+
+        <div class="pillar">
+          <span class="status-tag tag-soon">◔ Đang phát triển</span>
+          <h3>2. Cài .apk lên Android qua ADB</h3>
+          <p>Hỗ trợ cài game/app Android nhanh chóng không giới hạn.</p>
+          <ul>
+            <li>Tích hợp sẵn <strong>ADB</strong>, cắm điện thoại Android (USB Debugging) là nhận ngay.</li>
+            <li>Kéo thả cài đặt file <code>.apk</code>, <code>.xapk</code>, <code>.apks</code>.</li>
+            <li>Không cần Apple ID, không giới hạn 3 app hay thời hạn 7 ngày.</li>
+          </ul>
+        </div>
+
+        <div class="pillar">
+          <span class="status-tag tag-soon">◔ Đang phát triển</span>
+          <h3>3. Chơi .apk trên PC (Ubuntu &amp; Windows)</h3>
+          <p>Tự động thiết lập môi trường chạy Android mượt nhất trên máy tính.</p>
+          <ul>
+            <li><strong>Trên Ubuntu:</strong> Trình cài &amp; cấu hình <strong>Waydroid</strong> tự động, cài sẵn thư viện dịch ARM (<code>libhoudini</code> / <code>libndk</code>) để chơi game mượt mà.</li>
+            <li><strong>Trên Windows:</strong> Tự dò cổng ADB của giả lập (MuMu, LDPlayer, BlueStacks, WSA) để đẩy file <code>.apk</code> vào chỉ với 1 click.</li>
+            <li>Kiểm tra hỗ trợ ảo hóa (VT-x / AMD-V) và gợi ý tối ưu FPS.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="games" class="section">
+      <div class="section-head">
+        <h2>Định hướng Kho Game iOS &amp; APK</h2>
+        <p>Một số nhóm game hay dự kiến sẽ đưa vào danh mục trong các bản cập nhật tới.</p>
+      </div>
+      <div class="game-grid">
+        <div class="game-card">
+          <div class="game-top">
+            <span class="game-genre">Nhập vai / Chiến thuật</span>
+            <span class="game-fmt">.IPA / .APK</span>
+          </div>
+          <h4>Game Offline &amp; Việt hóa</h4>
+          <p>Các tựa game cốt truyện, nhập vai chiến thuật đã được cộng đồng Việt hóa hoàn chỉnh.</p>
+        </div>
+        <div class="game-card">
+          <div class="game-top">
+            <span class="game-genre">Giả lập Retro</span>
+            <span class="game-fmt">.IPA</span>
+          </div>
+          <h4>Delta / RetroArch / PPSSPP</h4>
+          <p>Cài các trình giả lập PSP, NDS, GBA, PS1 lên iPhone để chơi lại các tựa game huyền thoại.</p>
+        </div>
+        <div class="game-card">
+          <div class="game-top">
+            <span class="game-genre">Hành động / Sinh tồn</span>
+            <span class="game-fmt">.IPA / .APK</span>
+          </div>
+          <h4>Game Port từ PC lên Mobile</h4>
+          <p>Những tựa game indie/AAA được port chuẩn sang iOS &amp; Android hỗ trợ tay cầm.</p>
+        </div>
+        <div class="game-card">
+          <div class="game-top">
+            <span class="game-genre">Tiện ích &amp; Hỗ trợ</span>
+            <span class="game-fmt">.IPA</span>
+          </div>
+          <h4>SideStore &amp; LiveContainer</h4>
+          <p>Công cụ giúp tự gia hạn app mỗi 7 ngày qua Wi-Fi và chạy nhiều game trong 1 slot.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="guide" class="section">
       <div class="section-head">
-        <h2>Bắt đầu trong 2 phút</h2>
-        <p>Chọn đúng bộ cài cho máy tính của bạn và làm theo hướng dẫn trực quan có sẵn trong app.</p>
+        <h2>Cài đặt &amp; sử dụng trong 2 phút</h2>
+        <p>Chọn bộ cài phù hợp với máy tính của bạn — bên trong app có sẵn hướng dẫn hình ảnh chi tiết cho người mới.</p>
       </div>
       <div class="guide-grid">
         <div class="guide-card">
@@ -601,7 +784,6 @@
         </div>
       </div>
 
-      <!-- Tab Ubuntu / Linux -->
       <div id="tab-linux" class="tab-panel active">
         <div class="tool-list">
           <div class="tool-item">
@@ -635,7 +817,6 @@
         </div>
       </div>
 
-      <!-- Tab Windows -->
       <div id="tab-windows" class="tab-panel">
         <div class="tool-list">
           <div class="tool-item">
@@ -673,9 +854,9 @@
           <img src="donate-qr.jpg" alt="QR Donate" />
         </div>
         <div class="donate-text">
-          <h2>Mời tác giả một ly cà phê ☕</h2>
+          <h2>Ủng hộ phát triển dự án ☕</h2>
           <p>
-            Công cụ này hoàn toàn miễn phí. Nếu nó giúp bạn tiết kiệm thời gian cài đặt ứng dụng lên iPhone, bạn có thể quét mã QR bên cạnh để ủng hộ mình duy trì và phát triển thêm nhiều tính năng mới nhé. Cảm ơn bạn rất nhiều!
+            Công cụ này hoàn toàn miễn phí. Nếu bạn thấy dự án hữu ích và muốn ủng hộ mình sớm ra mắt tính năng <strong>Kho Game iOS</strong> cũng như hỗ trợ <strong>Android APK trên Ubuntu &amp; Windows</strong>, hãy quét mã QR bên cạnh để mời mình một ly cà phê nhé. Cảm ơn bạn rất nhiều!
           </p>
         </div>
       </div>
@@ -683,7 +864,7 @@
   </main>
 
   <footer>
-    IPA Auto Installer • Phát hành tại <a href="https://github.com/ThanhTranDz/iphone-ipa-releases">ThanhTranDz/iphone-ipa-releases</a>
+    IPA &amp; APK Game Hub • Phát hành tại <a href="https://github.com/ThanhTranDz/iphone-ipa-releases">ThanhTranDz/iphone-ipa-releases</a>
   </footer>
 
   <script>
